@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'dist');
 const runtimeFiles = ['index.html', 'styles.css', 'translations.js', 'core.js', 'app.js'];
-const assetExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.otf']);
+const assetExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.mp4']);
 
 for (const filename of runtimeFiles) {
   if (!fs.statSync(path.join(root, filename)).isFile()) throw new Error('Missing website file: ' + filename);

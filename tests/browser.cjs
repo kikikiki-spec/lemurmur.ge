@@ -30,7 +30,7 @@ fs.mkdirSync(output, { recursive: true });
   const layoutChecks = [];
   for (const language of ['ka', 'en', 'ru']) {
     await page.locator(`[data-lang="${language}"]`).click();
-    for (const width of [320, 390, 768, 1024, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1101, 1280, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       const dimensions = await page.evaluate(() => ({ viewport: innerWidth, body: document.documentElement.scrollWidth }));
       if (dimensions.body > dimensions.viewport + 1) {
@@ -48,6 +48,22 @@ fs.mkdirSync(output, { recursive: true });
     }
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.locator('html').getAttribute('lang'), language);
+    for (const [index, name] of ['atrium', 'entrance', 'exterior'].entries()) {
+      await page.locator(`[data-gallery="${index}"]`).click();
+      await page.locator('#lightbox-image').evaluate(element => element.decode());
+      const actual = await page.evaluate(name => ({
+        src: document.getElementById('lightbox-image').getAttribute('src'),
+        alt: document.getElementById('lightbox-image').alt,
+        caption: document.getElementById('lightbox-caption').textContent,
+        expectedAlt: window.LEMURMURE_TRANSLATIONS[document.documentElement.lang][name + 'Alt'],
+        expectedCaption: window.LEMURMURE_TRANSLATIONS[document.documentElement.lang][name + 'Caption']
+      }), name);
+      assert.equal(actual.src, `assets/${name}.webp`);
+      assert.equal(actual.alt, actual.expectedAlt);
+      assert.equal(actual.caption, actual.expectedCaption);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator(`[data-gallery="${index}"]`).evaluate(element => element === document.activeElement), true);
+    }
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.menu-toggle').click();
@@ -62,10 +78,10 @@ fs.mkdirSync(output, { recursive: true });
   await page.locator('[data-gallery="0"]').click();
   assert.equal(await page.locator('#gallery-dialog').evaluate(element => element.open), true);
   await page.keyboard.press('ArrowRight');
-  assert.match(await page.locator('#lightbox-image').getAttribute('src'), /bedroom/);
+  assert.match(await page.locator('#lightbox-image').getAttribute('src'), /entrance/);
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('ArrowLeft');
-  assert.match(await page.locator('#lightbox-image').getAttribute('src'), /living/);
+  assert.match(await page.locator('#lightbox-image').getAttribute('src'), /exterior/);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-gallery="0"]').evaluate(element => element === document.activeElement), true);
   await page.locator('[data-stay="extended"]').click();

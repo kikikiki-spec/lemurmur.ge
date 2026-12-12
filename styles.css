@@ -70,7 +70,7 @@ html[lang="ru"] h2{font-size:clamp(40px,4.2vw,63px)}
 .hero{position:relative;min-height:760px;height:100svh;max-height:1120px;color:var(--ivory);display:flex;align-items:center;overflow:hidden;background:#34372f}
 .hero-image,.hero-shade{position:absolute;inset:0;height:100%;width:100%}
 .hero-image{object-position:center 56%;animation:hero-image 1.8s var(--ease) both}
-.hero-shade{background:linear-gradient(90deg,#141711b8 0%,#17191283 42%,#14171112 100%),linear-gradient(0deg,#11130f9e,transparent 28%)}
+.hero-shade{background:linear-gradient(90deg,#1b2416d9 0%,#202b1aa3 45%,#26321b40 100%),linear-gradient(0deg,#141b12ad,transparent 35%)}
 .hero-content{position:relative;padding-top:104px;z-index:1}
 .hero .eyebrow{margin-bottom:28px}
 .status-dot{width:5px;height:5px;background:var(--champagne);border-radius:50%;box-shadow:0 0 0 4px #ddc6a016;flex-shrink:0}
@@ -129,10 +129,13 @@ html[lang="ka"] .amenity h3{font-size:21px}
 .gallery-item{border:0;background:#d0c5b5;position:relative;overflow:hidden;padding:0;text-align:left;width:100%}
 .gallery-large{grid-row:span 2}
 .gallery-item img{height:100%;transition:transform .7s var(--ease),filter .7s}
+.gallery-item[data-gallery="1"] img{object-position:center 35%}
 .gallery-item:hover img{transform:scale(1.045);filter:brightness(.9)}
 .gallery-expand{position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:50%;border:1px solid #fffc;display:grid;place-content:center;color:white;background:#20201d33;font-size:20px}
 .gallery-label{position:absolute;bottom:10px;left:12px;right:12px;font-size:8px;color:white;background:#20201db3;padding:7px 10px;line-height:1.5;max-width:max-content}
 .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.location-photo{border:1px solid var(--line);background:var(--beige)}
+.location-photo img{height:auto;aspect-ratio:1152/774}
 .location-art{height:490px;position:relative;overflow:hidden;background:#e5e0d4;border:1px solid #d2c8b5}
 .map-grid{position:absolute;inset:-30%;transform:rotate(-24deg);background-image:linear-gradient(#f9f5eb 8px,transparent 8px),linear-gradient(90deg,#f9f5eb 8px,transparent 8px);background-size:80px 94px;opacity:.8}
 .map-river{position:absolute;top:-30%;height:160%;width:110px;background:#c2c9c1;transform:rotate(24deg);left:10%;border-left:8px solid #d0d7cf;border-right:8px solid #d0d7cf}
@@ -227,6 +230,14 @@ html[lang="ka"] .enquiry-dialog h2{font-size:29px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.will-reveal{opacity:1;transform:none}}
 
 /* Business Hall directory: the site's existing palette, typography and spacing. */
+.directory-tour{display:grid;grid-template-columns:1fr minmax(0,340px);align-items:center;gap:60px;padding:40px;margin:0 0 55px;background:var(--ivory);border:1px solid var(--line)}
+.directory-tour-copy,.directory-tour-media{min-width:0}
+.directory-tour h3{font-size:44px;line-height:1.12;margin-bottom:22px}
+html[lang="ka"] .directory-tour h3{font-size:29px;line-height:1.5;letter-spacing:-.7px}
+.directory-tour video{display:block;width:100%;height:auto;aspect-ratio:720/1208;max-height:570px;object-fit:contain;background:#252b20}
+.directory-tour .text-link{margin-top:12px}
+@media(max-width:800px){.directory-tour{gap:30px;padding:28px;grid-template-columns:1fr minmax(0,290px)}.directory-tour h3{font-size:36px}html[lang="ka"] .directory-tour h3{font-size:25px}}
+@media(max-width:540px){.directory-tour{grid-template-columns:minmax(0,1fr);padding:22px;gap:22px}.directory-tour-media{width:100%;max-width:340px;margin-inline:auto}.directory-tour-copy .eyebrow{margin-bottom:18px}.directory-tour h3{font-size:34px}.directory-tour .body-copy{font-size:12px;margin-bottom:0}}
 .directory{background:var(--paper);border-block:1px solid var(--line)}
 .directory .section-heading{align-items:center}
 .directory-intro{max-width:440px;line-height:1.85;color:var(--muted);margin:0;font-size:14px}

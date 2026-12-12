@@ -24,16 +24,17 @@
   const galleryDialog = document.getElementById('gallery-dialog');
   const enquiryDialog = document.getElementById('enquiry-dialog');
   const galleryImages = [
-    { src: 'assets/lobby.jpg', alt: 'lobbyAlt' },
-    { src: 'assets/bedroom.jpg', alt: 'bedroomAlt' },
-    { src: 'assets/living.jpg', alt: 'livingAlt' }
+    { src: 'assets/atrium.webp', alt: 'atriumAlt', caption: 'atriumCaption' },
+    { src: 'assets/entrance.webp', alt: 'entranceAlt', caption: 'entranceCaption' },
+    { src: 'assets/exterior.webp', alt: 'exteriorAlt', caption: 'exteriorCaption' }
   ];
   function translate(key) { return dictionaries[currentLanguage][key] || dictionaries.ka[key] || key; }
   function updateGallery() {
     const image = galleryImages[currentImage];
     document.getElementById('lightbox-image').src = image.src;
     document.getElementById('lightbox-image').alt = translate(image.alt);
-    document.getElementById('lightbox-counter').textContent = ' / ' + String(currentImage + 1).padStart(2, '0') + ' — 03';
+    document.getElementById('lightbox-counter').textContent = ' / ' + String(currentImage + 1).padStart(2, '0') + ' — ' + String(galleryImages.length).padStart(2, '0');
+    document.getElementById('lightbox-caption').textContent = translate(image.caption);
   }
   function updateEnquiry() {
     if (!currentEnquiry) return;

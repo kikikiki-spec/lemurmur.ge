@@ -1,5 +1,16 @@
 # LE MURMURE QA report
 
+## Property photos and Business Hall video — 12 December 2026
+
+- `npm test`: all 12 tests passed. Original business listings and enquiries remain covered; new tests verify property photo placements and gallery mappings, video controls and translations, MP4 fast start, duration, absence of an audio track, production media publication, and HTTP HEAD/byte-range behavior.
+- `npm run build`: passed. The MP4 and WebP poster are copied unchanged into `dist/assets/`; documentation and tests remain excluded.
+- FFmpeg decoded all 894 output frames without errors: H.264, yuv420p, 720 × 1208, 30 fps, exactly 29.8 seconds, with no audio stream.
+- The Chrome regression suite passed against the built site for Georgian, English and Russian at 320, 390, 768, 1024, 1101, 1280 and 1440 pixels: 21 combinations. No translation gaps, runtime errors or missing local assets. Menu, real-photo gallery and translated captions/alternative text, keyboard wraparound and focus restoration, enquiry validation/preview, clipboard, language persistence and fallback checks passed.
+- `tests/media-browser.cjs` passed against the production preview for each language at 390 and 1440 pixels. Actual frames decode; play, pause, seek, ending and restarting work. Native controls and inline playback are enabled; duration is 29.8 seconds, audio decoding is zero, no MP4 is requested before playback, and HTTP byte-range requests return 206.
+- The owner-supplied property photos are used in Home, About, Location and the interactive gallery, with responsive WebP variants. Apartment placeholders keep their existing disclosure labels. Third-party business images are omitted because publication permission was not confirmed.
+- Desktop English and mobile Georgian photo sections were visually inspected. Fresh section captures at 390 and 1440 pixels are in `/private/tmp/lemurmure-final-visual`; video artifacts are in `/private/tmp/lemurmure-media-qa`, and whole-site regression screenshots are in `/private/tmp/lemurmure-property-media-regression`. A Chrome full-page mobile capture showed a compositor tiling artifact, so direct section captures and measured DOM positions were used for mobile visual verification.
+- An independent review found no actionable issues and reran all 12 Node tests successfully. Vercel deployment is checked against the pushed commit after local verification.
+
 ## Vercel preparation — 16 November 2026
 
 - `npm test`: all 6 tests passed, including the original enquiry tests and new deployment tests.

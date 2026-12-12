@@ -28,13 +28,13 @@ The recipient is `businesshalllemurmure@gmail.com`. The email text uses English 
 - `translations.js`: English and Russian translations and Georgian validation messages. Georgian visible translations are captured from `index.html` before language switching.
 - `core.js`: date checks, enquiry validation and safe email encoding.
 - `app.js`: language preference, menus, gallery, form and animations.
-- `assets/`: locally stored illustrative photos and provisional favicon. See `assets/README.md` for sources and replacement instructions.
+- `assets/`: optimized property photographs, a silent Business Hall tour, illustrative apartment photos and provisional favicon. See `assets/README.md` for sources and media details.
 - `server.js`: dependency-free local preview server.
-- `scripts/build.js`: copies only website files and image/font assets into `dist/` for static deployment.
+- `scripts/build.js`: copies only website files and image/font/video assets into `dist/` for static deployment.
 - `vercel.json`: version-controlled Vercel build and output settings.
 - `tests/`: enquiry tests and browser QA script.
 
-No identifiable LE MURMURE logo or property photographs were found in the accessible project locations. All four photographs are explicitly labelled illustrative placeholders, and the footer labels the provisional text wordmark. The decorative location graphic is labelled as an illustration, with a separate working Google Maps link to the supplied address. Replace the illustrative images and text logo with approved assets before a public launch.
+The owner-supplied atrium, entrance and exterior photographs appear in Home, About, Location and the interactive gallery. The homepage keeps the existing composition with a dark olive gradient. The Business Hall includes a 29.8-second silent video tour with native playback controls, a poster, and a download fallback; the video does not autoplay or download before playback is requested. Copy and accessible labels support Georgian, English and Russian. The Google Maps link remains available in Location. The two apartment images remain explicitly labelled illustrative placeholders, and the footer labels the provisional text wordmark. Replace those remaining placeholders with approved apartment photos and official branding when available.
 
 The site retains the supplied 15-apartment count, 24-hour security, parking, workspaces, extended stays, address, phone numbers, email and coming-soon status. No room dimensions, prices, opening date, availability or ratings have been invented.
 
