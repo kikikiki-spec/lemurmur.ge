@@ -225,3 +225,27 @@ html[lang="ka"] .enquiry-dialog h2{font-size:29px}
 @media(max-width:360px){h1{font-size:68px}}
 @media(max-width:540px){.amenities-grid{grid-template-columns:minmax(0,1fr)}.amenities-grid>.amenity,.amenities-grid>.amenity:nth-child(even){min-width:0;border-left:0;padding:27px 0 27px 62px;min-height:135px}.amenity-number{position:absolute;left:0;top:27px}.amenity-symbol{position:absolute;left:0;top:52px;margin:0}.amenity h3{font-size:27px}html[lang="ka"] .amenity h3{font-size:21px}.amenity p{font-size:11px;max-width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.will-reveal{opacity:1;transform:none}}
+
+/* Business Hall directory: the site's existing palette, typography and spacing. */
+.directory{background:var(--paper);border-block:1px solid var(--line)}
+.directory .section-heading{align-items:center}
+.directory-intro{max-width:440px;line-height:1.85;color:var(--muted);margin:0;font-size:14px}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.directory-card{display:flex;flex-direction:column;min-width:0;padding:30px 27px;border:1px solid var(--line);background:var(--ivory)}
+.directory-category{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:1.2px;line-height:1.6;text-transform:uppercase;color:#80673f;margin-bottom:20px}
+.directory-card h3{font-size:29px;line-height:1.14;margin-bottom:13px;overflow-wrap:anywhere}
+html[lang="ka"] .directory-card h3{font-size:21px;line-height:1.45;letter-spacing:-.5px}
+.directory-description{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 15px}
+.directory-link{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold);line-height:1.5}
+.directory-link:hover{text-decoration-color:var(--ink)}
+.directory-other{margin-top:55px}
+.directory-other h3{font-size:32px;margin-bottom:24px}
+html[lang="ka"] .directory-other h3{font-size:24px}
+.directory-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);column-gap:30px}
+.directory-list li{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;line-height:1.6;overflow-wrap:anywhere}
+.directory-footer{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:38px}
+.directory-footer p{margin:0;color:var(--muted);max-width:650px;font-size:13px}
+.directory-footer .text-link{flex-shrink:0}
+@media(min-width:1101px) and (max-width:1350px){.desktop-nav{gap:15px}.desktop-nav a{letter-spacing:.35px}.site-header{gap:20px;padding-inline:3%}.header-actions{gap:16px}.header-book{gap:12px}}
+@media(max-width:800px){.directory .section-heading{align-items:flex-start}.directory-intro{font-size:13px;max-width:345px}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.directory-card{padding:23px 20px}.directory-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}}
+@media(max-width:540px){.directory-intro{margin-top:17px}.directory-grid,.directory-list{grid-template-columns:minmax(0,1fr)}.directory-card{padding:24px 22px}.directory-card h3{font-size:29px}.directory-other{margin-top:40px}.directory-footer{flex-direction:column;align-items:flex-start;gap:5px}.directory-list li{padding:14px 0}}
