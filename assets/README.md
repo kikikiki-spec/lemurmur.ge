@@ -20,11 +20,17 @@ FFmpeg was installed temporarily outside this project for media preparation. No 
 
 The proposed Meta Pilates, Fly 24, and Panorama Bagrati photos have not been downloaded or published because permission was not confirmed. All 17 business listings remain without photos. The owner's follow-up supplied the three property photos to finish and deploy this update.
 
-## Image placeholders
+## Redesign — 22 December 2026
 
-The apartment cards retain two illustrative Unsplash photographs, `bedroom.jpg` and `living.jpg`, labelled as illustrative in all three languages. The unused prior `lobby.jpg` and `detail.jpg` assets are retained. The wordmark is provisional typography, not a supplied official logo.
+The genuine original photos, small variants, video and poster are unchanged. The public redesign uses these assets and preserves the existing text wordmark. No official vector logo was supplied; no replacement logo or invented photographs were created. Apartment and hotel cards use text until their genuine photos are provided.
 
-If replacing the illustrative apartment photos with approved property images, update their labels and alternative text in `index.html` and `translations.js` after replacement.
+The existing Cormorant Garamond, DM Sans and Noto Sans Georgian font families are now served locally as WOFF2 subsets: Latin/Cyrillic for the display font, Latin for DM Sans and Georgian for Noto Sans Georgian, with system Cyrillic body fallbacks. Font files total approximately 111 KiB. Their SIL Open Font Licenses are included as `OFL-cormorant.txt`, `OFL-dm-sans.txt`, `OFL-noto-georgian.txt`. Sources are Google Fonts' existing CSS/font service and the corresponding `ofl` directories in https://github.com/google/fonts. Font loading uses `swap`; no runtime Google Fonts request is required.
+
+## Retained illustrative originals
+
+The four illustrative Unsplash assets `bedroom.jpg`, `living.jpg`, `lobby.jpg` and `detail.jpg` are retained unchanged for provenance/rollback. None appears in the redesigned public pages. The apartment image-record renderer rejects these known illustrative filenames.
+
+Add new approved apartment images through the localized image records in `site/content.json`, with actual dimensions and descriptions. Do not repurpose old stock photographs as property images.
 
 Image sources:
 - lobby.jpg: https://images.unsplash.com/photo-1600210492486-724fe5c67fb0

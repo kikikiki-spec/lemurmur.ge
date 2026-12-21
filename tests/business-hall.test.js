@@ -1,31 +1,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const section = html.match(/<section class="directory section-space"[^>]*>[\s\S]*?<\/section>/)[0];
-const context = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(root, 'translations.js'), 'utf8'), context);
-const translations = context.window.LEMURMURE_TRANSLATIONS;
-test('business hall has all 17 approved listings, no excluded individuals, and three navigation links', () => {
-  assert.equal((section.match(/class="directory-card"/g) || []).length, 9);
-  assert.equal((section.match(/<li data-i18n="tenant/g) || []).length, 8);
-  assert.equal((html.match(/href="#business-hall" data-i18n="navBusinessHall"/g) || []).length, 3);
-  const expected = ['Panorama','MetaPilates','Level','Fly24','Yoga','Youth','Music','Neuro','Andersen','Kids','Mind','American','Aster','Tg','NewPharm','Nexus','Koboldebi'];
-  expected.forEach(tenant => assert.match(section, new RegExp('data-i18n="tenant'+tenant+'Name"')));
-  const actual = Array.from(section.matchAll(/data-i18n="tenant([A-Za-z0-9]+)Name"/g), match => match[1]);
-  assert.deepEqual(actual.sort(), expected.sort());
-});
-test('all directory text and accessible link labels are localized in English and Russian', () => {
-  const keys = new Set(Array.from(section.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g), match => match[1]));
-  keys.add('navBusinessHall');
-  for (const lang of ['en', 'ru']) {
-    for (const key of keys) assert.ok(typeof translations[lang][key] === 'string' && translations[lang][key].trim(), lang+' '+key);
+const { content, render } = require('../site/render');
+test('all 17 approved businesses have distinct localized profiles and no unapproved appointment actions', () => {
+  assert.equal(content.businesses.length, 17);
+  assert.equal(new Set(content.businesses.map(record => record.slug)).size, 17);
+  for (const locale of ['en','ka','ru']) {
+    const directory = render(locale, '/business-hall/directory/');
+    assert.equal((directory.match(/class="card directory-card"/g) || []).length, 17);
+    for (const business of content.businesses) {
+      assert.ok(business.name[locale].trim());
+      const profile = render(locale, '/business-hall/directory/' + business.slug + '/');
+      assert.match(profile, /<h1>/);
+      assert.ok(profile.includes(business.name[locale].replace(/&/g,'&amp;').replace(/'/g,'&#39;')));
+      if (!business.bookingEnabled) assert.doesNotMatch(profile, /data-request="appointment"/);
+    }
+    assert.doesNotMatch(directory, /Nina Saginadze|Natia Kukhianidze|Ketevan Putkaradze/);
   }
-  assert.equal((section.match(/class="directory-link"/g) || []).length, 3);
-  assert.match(section, /https:\/\/www\.metapilates\.ge\/en\/studios\/kutaisi-le-murmure/);
-  assert.match(section, /https:\/\/places\.georgia\.travel\/en\/establishments\/ltd-fly-24/);
-  assert.match(section, /https:\/\/ge\.andersen\.com\//);
+});
+test('verified provider links stay attached to the correct profile and unknown details stay absent', () => {
+  for (const [slug, link] of [['meta-pilates','https://www.metapilates.ge/en/studios/kutaisi-le-murmure'],['fly-24','https://places.georgia.travel/en/establishments/ltd-fly-24'],['andersen-georgia','https://ge.andersen.com/']]) {
+    assert.ok(render('en', '/business-hall/directory/' + slug + '/').includes(link));
+  }
+  for (const business of content.businesses) { assert.equal(business.hours, null); assert.equal(business.phone, null); assert.deepEqual(business.images, []); }
 });

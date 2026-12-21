@@ -1,0 +1,488 @@
+{
+  "brand": "LE MURMURE",
+  "contacts": {
+    "email": "businesshalllemurmure@gmail.com",
+    "phones": [
+      "+995571040505",
+      "+995557500000"
+    ],
+    "whatsapp": null,
+    "social": [],
+    "hours": null,
+    "map": "https://www.google.com/maps/search/?api=1&query=2a+2nd+Lane+A+Tsereteli+Street+Kutaisi+Georgia"
+  },
+  "apartments": [
+    {
+      "slug": "king",
+      "title": {
+        "en": "King Apartment",
+        "ka": "King აპარტამენტი",
+        "ru": "Апартаменты King"
+      },
+      "descriptionKey": "kingDescription",
+      "status": "published",
+      "images": [],
+      "units": [],
+      "rates": null,
+      "occupancy": null,
+      "floorPlans": []
+    },
+    {
+      "slug": "premium",
+      "title": {
+        "en": "Premium Apartment",
+        "ka": "Premium აპარტამენტი",
+        "ru": "Апартаменты Premium"
+      },
+      "descriptionKey": "premiumDescription",
+      "status": "published",
+      "images": [],
+      "units": [],
+      "rates": null,
+      "occupancy": null,
+      "floorPlans": []
+    }
+  ],
+  "businesses": [
+    {
+      "slug": "panorama-bagrati",
+      "name": {
+        "en": "Panorama Bagrati",
+        "ka": "პანორამა ბაგრატი",
+        "ru": "Панорама Баграти"
+      },
+      "description": {
+        "en": "Georgian and European cuisine, a terrace and a welcoming setting for gatherings.",
+        "ka": "ქართული და ევროპული კერძები, ტერასა და სივრცე განსაკუთრებული შეხვედრებისთვის.",
+        "ru": "Грузинская и европейская кухня, терраса и уютная атмосфера для встреч."
+      },
+      "category": "dining",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "meta-pilates",
+      "name": {
+        "en": "Meta Pilates",
+        "ka": "Meta Pilates",
+        "ru": "Meta Pilates"
+      },
+      "description": {
+        "en": "Reformer Pilates in small groups, with attention to each participant's technique.",
+        "ka": "რეფორმერ პილატესის გაკვეთილები მცირე ჯგუფებში, ინდივიდუალური მიდგომით.",
+        "ru": "Занятия пилатесом на реформерах в небольших группах с индивидуальным подходом."
+      },
+      "category": "wellness",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": "https://www.metapilates.ge/en/studios/kutaisi-le-murmure",
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "level-billiards",
+      "name": {
+        "en": "LEVEL Billiards Club",
+        "ka": "ბილიარდის კლუბი LEVEL",
+        "ru": "Бильярдный клуб LEVEL"
+      },
+      "description": {
+        "en": "A billiards club for enjoying a game with friends.",
+        "ka": "ბილიარდის კლუბი მეგობრებთან ერთად სასიამოვნო დროის გასატარებლად.",
+        "ru": "Бильярдный клуб для игры и отдыха в компании друзей."
+      },
+      "category": "dining",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "fly-24",
+      "name": {
+        "en": "Fly 24",
+        "ka": "Fly 24",
+        "ru": "Fly 24"
+      },
+      "description": {
+        "en": "Flight and hotel bookings, organised tours, travel insurance and airport transfers.",
+        "ka": "ავიაბილეთები, სასტუმროების დაჯავშნა, ტურები, სამოგზაურო დაზღვევა და ტრანსფერი.",
+        "ru": "Бронирование авиабилетов и отелей, организация туров, туристическое страхование и трансферы."
+      },
+      "category": "professional",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": "https://places.georgia.travel/en/establishments/ltd-fly-24",
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "yoga-studio",
+      "name": {
+        "en": "Rafiga Alekperova — Yoga Studio",
+        "ka": "რაფიგა ალეკპეროვა — იოგას სტუდია",
+        "ru": "Рафига Алекперова — студия йоги"
+      },
+      "description": {
+        "en": "A studio dedicated to yoga practice.",
+        "ka": "იოგას პრაქტიკისთვის განკუთვნილი სტუდია.",
+        "ru": "Студия для занятий йогой."
+      },
+      "category": "wellness",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "kutaisi-youth-centre",
+      "name": {
+        "en": "Kutaisi Youth Centre",
+        "ka": "ქუთაისის ახალგაზრდული ცენტრი",
+        "ru": "Кутаисский молодёжный центр"
+      },
+      "description": {
+        "en": "Creative education for children and young people across ballet, singing, visual art, guitar, sculpture, theatre and calligraphy.",
+        "ka": "ბავშვებისა და ახალგაზრდებისთვის შემოქმედებითი განათლება: ბალეტი, ვოკალი, ხატვა, გიტარა, ძერწვა, თეატრი და კალიგრაფია.",
+        "ru": "Творческое образование для детей и подростков: балет, вокал, рисование, гитара, лепка, театр и каллиграфия."
+      },
+      "category": "education",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "music-school",
+      "name": {
+        "en": "Eka Kakhiani & Nini Badurashvili Music School",
+        "ka": "ეკა კახიანისა და ნინი ბადურაშვილის სამუსიკო სკოლა",
+        "ru": "Музыкальная школа Эки Кахиани и Нини Бадурашвили"
+      },
+      "description": {
+        "en": "A music school focused on developing musical skills and creativity.",
+        "ka": "სამუსიკო სკოლა მუსიკალური უნარებისა და შემოქმედებითი შესაძლებლობების განვითარებისთვის.",
+        "ru": "Музыкальная школа для развития музыкальных навыков и творческих способностей."
+      },
+      "category": "education",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "neurodevelopment-centre",
+      "name": {
+        "en": "Children's Neurodevelopment Centre",
+        "ka": "ბავშვთა ნეიროგანვითარების ცენტრი",
+        "ru": "Центр нейроразвития детей"
+      },
+      "description": {
+        "en": "A centre focused on supporting children's neurodevelopment.",
+        "ka": "ბავშვთა ნეიროგანვითარების ხელშეწყობაზე ორიენტირებული ცენტრი.",
+        "ru": "Центр, ориентированный на поддержку нейроразвития детей."
+      },
+      "category": "healthcare",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "andersen-georgia",
+      "name": {
+        "en": "Andersen Georgia",
+        "ka": "Andersen Georgia",
+        "ru": "Andersen Georgia"
+      },
+      "description": {
+        "en": "Legal, tax, accounting and business advisory services.",
+        "ka": "იურიდიული, საგადასახადო, საბუღალტრო და ბიზნეს საკონსულტაციო მომსახურება.",
+        "ru": "Юридические, налоговые, бухгалтерские и бизнес-консультационные услуги."
+      },
+      "category": "professional",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": "https://ge.andersen.com/",
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "kids-muzeum",
+      "name": {
+        "en": "Kid’s Muzeum",
+        "ka": "Kid’s Muzeum",
+        "ru": "Kid’s Muzeum"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "mind-lab",
+      "name": {
+        "en": "Mind Lab",
+        "ka": "Mind Lab",
+        "ru": "Mind Lab"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "american-development-centre",
+      "name": {
+        "en": "American Development Centre",
+        "ka": "American Development Centre",
+        "ru": "American Development Centre"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "aster-trading-group",
+      "name": {
+        "en": "Aster Trading Group",
+        "ka": "Aster Trading Group",
+        "ru": "Aster Trading Group"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "tg",
+      "name": {
+        "en": "T.G. LLC",
+        "ka": "შპს თი.გი.",
+        "ru": "ООО «Ти.Джи.»"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "new-pharm",
+      "name": {
+        "en": "New Pharm LLC",
+        "ka": "შპს ნიუ ფარმი",
+        "ru": "ООО «Нью Фарм»"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "nexus-academy",
+      "name": {
+        "en": "Nexus Academy",
+        "ka": "ნექსუს აკადემია",
+        "ru": "Академия «Нексус»"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    },
+    {
+      "slug": "koboldebi",
+      "name": {
+        "en": "Koboldebi LLC",
+        "ka": "შპს კობოლდები",
+        "ru": "ООО «Коболдеби»"
+      },
+      "description": {
+        "en": "",
+        "ka": "",
+        "ru": ""
+      },
+      "category": "other",
+      "status": "published",
+      "bookingEnabled": false,
+      "services": [],
+      "hours": null,
+      "phone": null,
+      "email": null,
+      "website": null,
+      "images": [],
+      "ownerReview": true
+    }
+  ],
+  "commercialSpaces": [],
+  "hotels": [
+    {
+      "slug": "hotel-salve",
+      "name": "Hotel Salve",
+      "city": "Tbilisi",
+      "website": null,
+      "images": []
+    },
+    {
+      "slug": "hotel-king-tamar",
+      "name": "Hotel King Tamar",
+      "city": "Tbilisi",
+      "website": null,
+      "images": []
+    }
+  ],
+  "gallery": [
+    {
+      "id": "atrium",
+      "group": "business-hall",
+      "width": 962,
+      "height": 1188
+    },
+    {
+      "id": "entrance",
+      "group": "business-hall",
+      "width": 484,
+      "height": 632
+    },
+    {
+      "id": "exterior",
+      "group": "exterior",
+      "width": 1152,
+      "height": 774
+    }
+  ],
+  "payments": {
+    "enabled": false,
+    "provider": null,
+    "currency": "GEL"
+  },
+  "marketing": {
+    "enabled": false,
+    "ga4": null,
+    "metaPixel": null,
+    "searchConsole": null
+  },
+  "virtualTour": null
+}

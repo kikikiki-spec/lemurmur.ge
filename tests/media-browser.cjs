@@ -19,19 +19,22 @@ fs.mkdirSync(output, { recursive: true });
       if (response.url().startsWith(baseUrl) && response.status() >= 400) failures.push(response.url());
       if (response.url().endsWith('.mp4')) mediaRequests.push(response.status());
     });
-    await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    await page.goto(baseUrl + '/en/business-hall/', { waitUntil: 'networkidle' });
     assert.deepEqual(mediaRequests, [], 'Video must not download before the visitor requests playback');
     const checks = [];
     for (const language of ['ka', 'en', 'ru']) {
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
-        await page.locator(`[data-lang="${language}"]`).click();
+        if (await page.locator('html').getAttribute('lang') !== language) {
+          await page.locator('#language').selectOption(language);
+          await page.waitForURL('**/' + language + '/business-hall/');
+        }
         const video = page.locator('#business-hall-video');
         await video.scrollIntoViewIfNeeded();
         const state = await video.evaluate(element => ({
           controls: element.controls, inline: element.playsInline, autoplay: element.autoplay,
           preload: element.preload, label: element.getAttribute('aria-label'),
-          expected: window.LEMURMURE_TRANSLATIONS[document.documentElement.lang].businessHallVideoLabel
+          expected: window.LeMurmureI18n.dictionaries[document.documentElement.lang].videoLabel
         }));
         assert.equal(state.controls, true);
         assert.equal(state.inline, true);

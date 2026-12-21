@@ -1,5 +1,7 @@
 # LE MURMURE QA report
 
+The current redesign results are in [redesign-qa.md](redesign-qa.md). The results below document the original website baseline and earlier published media work.
+
 ## Property photos and Business Hall video — 12 December 2026
 
 - `npm test`: all 12 tests passed. Original business listings and enquiries remain covered; new tests verify property photo placements and gallery mappings, video controls and translations, MP4 fast start, duration, absence of an audio track, production media publication, and HTTP HEAD/byte-range behavior.

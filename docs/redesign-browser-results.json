@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "publicAudit": {
+    "initialLocale": "ka",
+    "russianLocale": "ru",
+    "title": "Ваш отдых.\nНа новом уровне.",
+    "validation": "Пожалуйста, укажите имя и фамилию.",
+    "errors": [],
+    "note": "No email app was opened and no request was sent."
+  },
+  "pageChecks": 108,
+  "layoutChecks": 432,
+  "forms": [
+    "apartment/en",
+    "commercial/en",
+    "corporate/en",
+    "conference/en",
+    "general/en",
+    "appointment/en",
+    "apartment/ka",
+    "commercial/ka",
+    "corporate/ka",
+    "conference/ka",
+    "general/ka",
+    "appointment/ka",
+    "apartment/ru",
+    "commercial/ru",
+    "corporate/ru",
+    "conference/ru",
+    "general/ru",
+    "appointment/ru"
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "failedRequests": [],
+  "screenshots": "/private/tmp/lemurmure-redesign-qa"
+}

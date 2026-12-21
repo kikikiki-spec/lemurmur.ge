@@ -3,45 +3,32 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-
-const root = path.join(__dirname, '..');
-const output = path.join(root, 'dist');
-const runtimeFiles = ['app.js', 'core.js', 'index.html', 'styles.css', 'translations.js'];
-
-test('Vercel uses the static build with no dependency install or functions', () => {
-  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-  assert.equal(config.framework, null);
-  assert.equal(config.buildCommand, 'npm run build');
-  assert.equal(config.outputDirectory, 'dist');
-  assert.equal(config.installCommand, '');
-  assert.equal(config.functions, undefined);
-  assert.equal(config.rewrites, undefined);
+const { routes, render } = require('../site/render');
+const root = path.join(__dirname, '..'), output = path.join(root, 'dist');
+test('Vercel keeps static pages with explicit disabled admin boundaries and security headers', () => {
+  const config = require('../vercel.json');
+  assert.equal(config.framework, null); assert.equal(config.buildCommand, 'npm run build'); assert.equal(config.outputDirectory, 'dist'); assert.equal(config.installCommand, '');
+  assert.ok(config.rewrites.some(rule => rule.source === '/api/admin/:path*' && rule.destination === '/api/admin'));
+  assert.ok(config.headers[0].headers.some(header => header.key === 'Content-Security-Policy'));
 });
-
-test('static build preserves website files, resolves assets and removes stale output', () => {
-  const build = () => execFileSync(process.execPath, [path.join(root, 'scripts', 'build.js')], { cwd: root });
-  build();
-  assert.deepEqual(fs.readdirSync(output).sort(), [...runtimeFiles, 'assets'].sort());
-  for (const filename of runtimeFiles) {
-    assert.deepEqual(fs.readFileSync(path.join(output, filename)), fs.readFileSync(path.join(root, filename)), filename + ' must remain unchanged');
+test('build creates all locale routes, valid public links, unchanged assets and no private source', () => {
+  const build = () => execFileSync(process.execPath, ['scripts/build.js'], { cwd: root }); build();
+  for (const locale of ['en','ka','ru']) for (const route of routes) {
+    const html = fs.readFileSync(path.join(output, locale, route, 'index.html'), 'utf8');
+    assert.equal(html, render(locale, route, { preview: true, origin: 'https://lemurmur-ge.vercel.app' }));
+    for (const match of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
+      const reference = match[1].split('#')[0];
+      if (!reference || /^(?:https?:|mailto:|tel:)/.test(reference)) continue;
+      const target = path.join(output, reference);
+      assert.ok(fs.existsSync(target), reference);
+    }
+    if (route !== '/admin/') assert.match(html, /hreflang="ru"/);
   }
-  const assets = fs.readdirSync(path.join(output, 'assets')).sort();
-  const sourceAssets = fs.readdirSync(path.join(root, 'assets')).filter(name => /\.(?:jpg|jpeg|png|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4)$/.test(name)).sort();
-  assert.deepEqual(assets, sourceAssets, 'All supported media must be published');
-  assert.ok(assets.includes('business-hall-tour.mp4'), 'The tour must be included in deployment');
-  for (const filename of assets) {
-    assert.deepEqual(fs.readFileSync(path.join(output, 'assets', filename)), fs.readFileSync(path.join(root, 'assets', filename)));
-  }
-  const html = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
-  for (const match of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
-    const reference = match[1];
-    if (/^(?:https?:|mailto:|tel:|#)/.test(reference)) continue;
-    assert.ok(fs.statSync(path.join(output, reference)).isFile(), reference + ' must be published');
-  }
-  fs.writeFileSync(path.join(output, 'stale.js'), 'obsolete');
-  build();
-  assert.equal(fs.existsSync(path.join(output, 'stale.js')), false);
-  for (const filename of ['server.js', 'package.json', 'tests', 'docs', '.git', 'assets/README.md']) {
-    assert.equal(fs.existsSync(path.join(output, filename)), false, filename + ' must not be published');
-  }
+  const assets = fs.readdirSync(output + '/assets');
+  for (const filename of assets) assert.deepEqual(fs.readFileSync(output + '/assets/' + filename), fs.readFileSync(root + '/assets/' + filename));
+  assert.ok(assets.includes('business-hall-tour.mp4'));
+  assert.equal(fs.readFileSync(output + '/robots.txt', 'utf8'), 'User-agent: *\nDisallow: /\n');
+  const sitemap = fs.readFileSync(output + '/sitemap.xml', 'utf8'); assert.doesNotMatch(sitemap, /admin|api\//); assert.match(sitemap, /\/ru\/business-hall\/directory\/meta-pilates\//);
+  fs.writeFileSync(output + '/stale.js', 'obsolete'); build(); assert.equal(fs.existsSync(output + '/stale.js'), false);
+  for (const filename of ['backend', 'api', 'site', 'db', 'server.js', '.env', '.git', 'docs', 'tests', 'assets/README.md']) assert.equal(fs.existsSync(output + '/' + filename), false, filename + ' must stay private');
 });

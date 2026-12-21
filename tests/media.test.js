@@ -4,48 +4,45 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const { render } = require('../site/render');
 
 test('actual property photos appear in their sections and in the interactive gallery', () => {
-  for (const [id, name] of [['home', 'atrium'], ['about', 'entrance'], ['location', 'exterior']]) {
-    const section = html.match(new RegExp('<section[^>]*id="' + id + '"[\\s\\S]*?<\\/section>'))[0];
-    assert.match(section, new RegExp('src="assets/' + name + '\\.webp"'));
+  for (const [route, name] of [['/', 'atrium'], ['/about/', 'entrance'], ['/contact/', 'exterior']]) {
+    const section = render('en', route);
+    assert.match(section, new RegExp('src="/assets/' + name + '\\.webp"'));
     assert.doesNotMatch(section, /data-i18n="placeholder"|map-grid/);
   }
-  const gallery = html.match(/<section[^>]*id="gallery"[\s\S]*?<\/section>/)[0];
+  const gallery = render('en', '/gallery/');
   assert.equal((gallery.match(/data-gallery="\d+"/g) || []).length, 3);
   assert.doesNotMatch(gallery, /data-i18n="placeholder"/);
   for (const name of ['atrium', 'entrance', 'exterior']) {
-    assert.match(gallery, new RegExp('src="assets/' + name + '\\.webp"'));
+    assert.match(gallery, new RegExp('src="/assets/' + name + '\\.webp"'));
     assert.ok(fs.existsSync(path.join(root, 'assets', name + '.webp')));
     assert.ok(fs.existsSync(path.join(root, 'assets', name + '-small.webp')));
   }
-  const context = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'translations.js'), 'utf8'), context);
-  for (const language of ['en', 'ru']) {
+  const { dictionaries } = require('../site/i18n');
+  for (const language of ['en', 'ka', 'ru']) {
     for (const name of ['atrium', 'entrance', 'exterior']) {
-      for (const suffix of ['Alt', 'Caption']) assert.ok(context.window.LEMURMURE_TRANSLATIONS[language][name + suffix]?.trim());
-      const key = 'view' + name[0].toUpperCase() + name.slice(1);
-      assert.ok(context.window.LEMURMURE_TRANSLATIONS[language][key]?.trim());
+      assert.ok(dictionaries[language][name + 'Alt']?.trim());
+      assert.ok(dictionaries[language][name]?.trim());
     }
   }
 });
 
 test('Business Hall tour is local, accessible, and user controlled', () => {
-  const section = html.match(/<section class="directory section-space"[^>]*>[\s\S]*?<\/section>/)[0];
+  const section = render('en', '/business-hall/');
   const video = section.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
   assert.ok(video, 'Business Hall must include the property tour');
   assert.match(video, /\bcontrols\b/);
   assert.match(video, /\bplaysinline\b/);
   assert.match(video, /preload="none"/);
-  assert.match(video, /poster="assets\/business-hall-poster.webp"/);
-  assert.match(video, /src="assets\/business-hall-tour.mp4" type="video\/mp4"/);
+  assert.match(video, /poster="\/assets\/business-hall-poster.webp"/);
+  assert.match(video, /src="\/assets\/business-hall-tour.mp4" type="video\/mp4"/);
   assert.doesNotMatch(video, /\b(?:autoplay|loop)\b/);
-  const context = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'translations.js'), 'utf8'), context);
-  for (const language of ['en', 'ru']) {
-    for (const key of ['businessHallVideoLabel', 'businessHallVideoTitle', 'businessHallVideoText', 'videoFallback', 'downloadVideo']) {
-      assert.ok(context.window.LEMURMURE_TRANSLATIONS[language][key]?.trim(), language + ' ' + key);
+  const { dictionaries } = require('../site/i18n');
+  for (const language of ['en', 'ka', 'ru']) {
+    for (const key of ['videoLabel', 'videoTitle', 'videoText', 'videoFallback', 'downloadVideo']) {
+      assert.ok(dictionaries[language][key]?.trim(), language + ' ' + key);
     }
   }
 });
